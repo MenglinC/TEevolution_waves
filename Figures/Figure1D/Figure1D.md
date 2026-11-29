@@ -8,6 +8,9 @@
 #gene family download from HGNC
 #gene download from gencode
 ```
+## D.1.1
+> 11-29，将gene family download from HGNC文件做适度修改：
+> 1. 合并OR 2.将C2H2、KZFP两个取交集与并集，一共三组
 
 
 ## D.2 do the enrichment

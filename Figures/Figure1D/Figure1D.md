@@ -32,6 +32,25 @@ python window_500kb_enrichment.py \
 
 ```
 
+```shell
+[xxzhang@mu02 gene_family_fig1_1108]$ python window_500kb_enrichment.py \
+>     --te TE_500kb.tsv \
+>     --genes genes.bed \
+>     --families gene_family_reorganized_v2.tsv \
+>     --sd SD.bed \
+>     --cnv CNV.bed \
+>     --top 0.05 \
+>     --sd-cutoff 0.10 \
+>     --cnv-cutoff 0.10 \
+>     --prefix Fig1_1129
+
+Windows: 6073; TE groups: 25; tests: 29034
+Gene-family genes mapped: 15780; output: Fig1_1129_enrichment.tsv
+2x2 table: a=TE-hot & feature+, b=TE-hot & feature-, c=not-hot & feature+, d=not-hot & feature-
+
+
+```
+
 ## D.3 plot
 
 ```r

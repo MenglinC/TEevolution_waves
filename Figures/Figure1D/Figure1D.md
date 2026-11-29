@@ -25,7 +25,7 @@ python window_500kb_enrichment.py \
     --families gene_family.tsv \
     --sd SD.bed \
     --cnv CNV.bed \
-    --top 0.05 \
+    --top 0.03 \ #这个要修改，3%是最合适的
     --sd-cutoff 0.10 \
     --cnv-cutoff 0.10 \
     --prefix Fig1

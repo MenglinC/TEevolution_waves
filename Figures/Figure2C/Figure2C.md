@@ -341,7 +341,15 @@ axon_data_paired <- axon_data %>%
 write.table(axon_data_paired,"axon_data_paired_Homo.txt",sep = "\t",quote = F)
 table(axon_data_paired$region,axon_data_paired$species)
 # 每个region中，以gene为配对单位进行配对t检验
-stat_results <- axon_data_paired %>%
+#rstatix::t_test() 默认的星号阈值为：
+#BH-adjusted P value	标注
+#≥ 0.05	ns
+#< 0.05	*
+#< 0.01	**
+#< 0.001	***
+#< 0.0001	****
+
+stat_results <- axon_data_paired %>%  #stat_results是根据这个t_test来算的
   group_by(region) %>%
   t_test(
     value ~ species,
@@ -546,9 +554,9 @@ p3 <- ggplot(
     position = position_dodge(width = 0.8)
   ) +
   
-  stat_pvalue_manual(
+  stat_pvalue_manual(    #这里的stat_pvalue_manual()本身不定义星号阈值，而是读取stat_results中已经计算好的 p.adj.signif 列;
     stat_results,
-    label = "p.adj.signif",
+    label = "p.adj.signif", #是的，是按照矫正后的p-value来标注的；
     tip.length = 0.01,
     bracket.size = 0.3,
     size = 3.5

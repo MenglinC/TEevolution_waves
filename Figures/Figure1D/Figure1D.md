@@ -14,6 +14,12 @@
 
 <img width="840" height="604" alt="image" src="https://github.com/user-attachments/assets/d3df0b55-e1b6-4d46-aeb0-a051b1943d1a" />
 
+> 考虑segmental dups的必要性
+GOLGA8 has human-specific core duplicons that are expanded along chromosome 15 by segmental duplications and are partially in tandem.
+> 文献：Human core duplicon gene families: game changers or game players?
+> 那就是依然保留这个结果，只不过重新画一下dotplot的图。
+
+
 ## D.1.1
 > 11-29，将gene family download from HGNC文件做适度修改：
 > 1. 合并OR 2.将C2H2、KZFP两个取交集与并集，一共三组

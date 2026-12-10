@@ -363,8 +363,136 @@ p
 dev.off()
 
 
+```
+
+###  S4.2.4 plotting,12-10修改，加FDR，不然看起来很不专业
+> 加了第7列，fisher right tail，同时将所有的100多个p-value，FDR了一下；
+> 在画图的时候，对odds ratio求了asinh，这样显得值差距没有那么大；同时发现之前的那个gamma sat/beta sat的结果又变了，遂放弃！
+
+```r
+# 加载必要的包
+library(ggplot2)
+library(tidyr)
+library(dplyr)
+
+# 读取数据
+#data <- read.csv("family_geneRegion_all_OR.csv", check.names = FALSE)
+
+data<-read.table("giggle_all_results.txt")
+data_long<-data[,c(1,4,7,9)]
+colnames(data_long) <- c(
+  "Cent", "OR_value", "p-value", "Cluster"
+)
+# 主要改了这部分
+# Global BH correction
+data_long <- data_long %>%
+  mutate(
+    FDR = p.adjust(`p-value`, method = "BH"),
+    log2OR = log2(OR_value)
+  )
+
+write.csv(data_long,"Censat.enrich.csv",row.names = F)
+data_long<-data_long[!data_long$Cluster%in%c("non-Primates_PiggyBac","Primates_MULE-MuDR",
+                            "Simiiformes_PiggyBac","Primates_ERVL", "Simiiformes_ERVL"),]
 
 
+# # 转换为长格式
+# data_long <- data2 %>%
+#   pivot_longer(
+#     cols = -TF,
+#     names_to = "Cluster",
+#     values_to = "OR_value"
+#   )
+
+# 将TF列转换为因子;
+#这个顺序有讲究吗？这个缩写我也看不懂啊
+
+data_long$Cent <- factor(data_long$Cent, levels = c("active_HOR","inactive_HOR",
+                                                    "divergent_HOR","monomeric_alphaSat",
+                                                    "betaSat","HSat1A","HSat1B","HSat2","HSat3","gammaSat",
+                                                    "censat","ct","rDNA"))
+
+# 将Cluster列转换为因子，保持原始顺序
+# cluster_order <- c("non-Primates_PiggyBac","Primates_MULE-MuDR","Primates_ERVL",
+#                    "Simiiformes_PiggyBac","Simiiformes_L1","Simiiformes_ERV1",
+#                    "Simiiformes_ERVL","Simiiformes_ERVK",
+#                    "Catarrhini_L1","Catarrhini_ERV1","Catarrhini_ERVK",
+#                    "Hominoidea_L1","Hominoidea_ERV1","Hominoidea_ERVK","Hominoidea_SVA"
+#                    )
+
+cluster_order <- c(
+                   "Simiiformes_L1",
+                   "Catarrhini_L1",
+                   "Hominoidea_L1",
+                   "Simiiformes_ERV1",
+                   "Catarrhini_ERV1",
+                   "Hominoidea_ERV1",
+                   "Simiiformes_ERVK",
+                   "Catarrhini_ERVK",
+                   "Hominoidea_ERVK",
+                   "Hominoidea_SVA"
+)
+
+data_long$Cluster <- factor(data_long$Cluster, levels = cluster_order)
+
+library(ggplot2)
+# 创建点图
+p<-ggplot(data_long[data_long$FDR<0.05,], aes(x = Cluster, y = Cent, size = -log10(FDR), color =asinh(log2OR) )) +
+  geom_point() +
+  scale_size_continuous(
+    name = "-log10(FDR)",
+    range = c(2, 8),  # 点的大小范围
+    breaks = c(5, 10, 30, 120),  # 自定义刻度
+    labels = c("5", "10", "30", "120")  # 自定义标签
+  ) +
+  scale_color_gradient2(
+    name = "asinh(log2OR)",
+    low = "blue",
+    mid = "white",
+    high = "#891a1b",
+    #midpoint = 1,  # 以OR=1为中心
+    #breaks = c(0.00000000001, 0.01, 0.5, 1, 2),
+    #labels = c("2.29e-11", "0.02", "0.5", "1", "2")
+  ) +
+  labs(
+    title = "",
+    x = "",
+    y = ""
+  ) +
+  theme_classic() +
+  theme(
+    plot.title = element_text(hjust = 0.5, size = 14, face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1, size = 10),
+    axis.text.y = element_text(size = 10),
+    axis.title = element_text(size = 12),
+    legend.title = element_text(size = 11),
+    legend.text = element_text(size = 10),
+    panel.grid.major = element_line(color = "gray90", linewidth = 0.2),
+    panel.grid.minor = element_blank(),
+    plot.margin = margin(10, 10, 20, 10), # 增加底部边距以便x轴标签显示完整
+    legend.position = "bottom"#,
+    #legend.box = "vertical",
+  ) 
+
+p
+
+
+
+
+pdf("cent-enrich-03.pdf",width =8,height =5)
+p
+dev.off()
 
 ```
+
+
+
+
+
+
+
+
+
+
+
 

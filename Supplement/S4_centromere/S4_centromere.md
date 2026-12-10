@@ -101,6 +101,20 @@ colnames(test)<-name
 write.table(test,"../giggle_all_results.txt",row.names = F,sep="\t")
 ```
 
+### S4.2.2 combine_result_2
+
+```shell
+
+for file in *.giggle.txt
+do
+    name=$(basename "$file" .giggle.txt)
+    awk -v name="$name" '{print $0 "\t" name}' "$file"
+done > giggle_all_results.txt
+
+
+```
+
+
 ### S4.2.3 plotting
 
 ```r

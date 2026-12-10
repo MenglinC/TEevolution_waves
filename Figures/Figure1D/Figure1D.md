@@ -8,6 +8,12 @@
 #gene family download from HGNC
 #gene download from gencode
 ```
+<img width="1073" height="567" alt="image" src="https://github.com/user-attachments/assets/86348d18-e406-4df4-815f-7e5087e030fc" />
+
+> 不用hs1的原因是hs1还下载不了SD文件；下载的是hg38的segmental dups
+
+<img width="840" height="604" alt="image" src="https://github.com/user-attachments/assets/d3df0b55-e1b6-4d46-aeb0-a051b1943d1a" />
+
 ## D.1.1
 > 11-29，将gene family download from HGNC文件做适度修改：
 > 1. 合并OR 2.将C2H2、KZFP两个取交集与并集，一共三组
